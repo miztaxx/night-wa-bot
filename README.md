@@ -5,7 +5,7 @@
 A multi-session WhatsApp bot manager built on [Baileys](https://github.com/WhiskeySockets/Baileys). One process runs and supervises many paired WhatsApp numbers, each with its own settings, owners and contacts, and routes every incoming message to a drop-in plugin system.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Node.js](https://img.shields.io/badge/Node.js-20.6%2B-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20.18%2B-339933?logo=node.js&logoColor=white)
 ![ES Modules](https://img.shields.io/badge/ESM-enabled-blue)
 
 ---
@@ -39,7 +39,7 @@ Visit the website for all the details on how to create and connect your own free
 
 ## 📋 Requirements
 
-- **Node.js 20.6 or newer** (ES Modules and the built-in `--env-file` flag)
+- **Node.js 20.18 or newer** (Node 22 or 24 LTS recommended; Node 20 is end-of-life)
 - A **Cloudflare D1** database
 - A **Cloudflare R2** bucket (S3-compatible object storage)
 - A WhatsApp account to link as a bot
@@ -150,16 +150,18 @@ export default {
 ## ▶️ Running
 
 ```bash
-node --env-file=.env index.js
+npm start
 ```
+
+`npm start` loads your `.env` file automatically (if it exists). On hosting panels that set environment variables for you, no `.env` file is needed.
 
 For production, use a process manager:
 
 ```bash
-pm2 start index.js --name night-wa-bot --node-args="--env-file=.env"
+pm2 start npm --name night-wa-bot -- start
 ```
 
-Optional: add `--expose-gc` to enable the periodic manual garbage collection.
+Optional: run `node --expose-gc --env-file-if-exists=.env index.js` to enable the periodic manual garbage collection.
 
 On first run, link your WhatsApp number through your pairing flow. The bot creates a `sessions/<number>/` folder and, on the first successful connection, sends the account credentials to the bot's own chat (the password is shown only once).
 
